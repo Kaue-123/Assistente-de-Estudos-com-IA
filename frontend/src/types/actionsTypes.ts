@@ -1,0 +1,1 @@
+export type ActionKey = "summary" | "flashcards" | "questions" | null;

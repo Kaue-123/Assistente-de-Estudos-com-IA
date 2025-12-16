@@ -1,20 +1,9 @@
 import { useState } from "react";
 import "./App.css";
+import type { Flashcard, GeneratedQuestion } from "./types/studyTypes";
+import type { ActionKey } from "./types/actionsTypes";
 
-type Flashcard = {
-  question: string;
-  answer: string;
-};
-
-type GeneratedQuestion = {
-  question: string;
-  options?: string[];
-  answer?: string;
-};
-
-type ActionKey = "summary" | "flashcards" | "questions" | null;
-
-const API_BASE = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+const API_BASE = import.meta.env.VITE_API_URL
 
 async function postJson<T>(endpoint: string, payload: Record<string, unknown>) {
   const response = await fetch(`${API_BASE}${endpoint}`, {
