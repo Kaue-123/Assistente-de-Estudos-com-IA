@@ -14,7 +14,7 @@ async function studyRoutes(app: FastifyInstance) {
   app.post("/perguntas", (request, reply) =>
     studyController.questionsController(request as FastifyRequest<{ Body: QuestionsBody }>, reply)
   );
-  app.get("/health", async () => ({ status: "ok" }));
+  app.get("/status", async () => ({ status: "ok" }));
 }
 
 export default studyRoutes;
