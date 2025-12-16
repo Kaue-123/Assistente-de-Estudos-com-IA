@@ -1,25 +1,25 @@
-import { defaultModel, openaiClient } from "../config/openai";
+import OpenAI from "openai";
 import { ChatPrompt } from "../types/aiTypes";
 
-export async function runChatCompletion({systemPrompt, userPrompt}: ChatPrompt): Promise<string> {
-  const completion = await openaiClient.chat.completions.create({
-    model: defaultModel,
-    temperature: 0.2,
-    messages: [{ role: "system", content: systemPrompt }, { role: "user", content: userPrompt }],
-  });
+export class AiService {
+  constructor(
+    private readonly openaiClient: OpenAI,
+    private readonly model: string
+  ) {}
 
-  const content = completion.choices[0]?.message?.content?.trim();
-  if (!content) {
-    throw new Error("Não foi possível obter uma resposta do modelo de linguagem.");
+  async runChatCompletion({ systemPrompt, userPrompt }: ChatPrompt): Promise<string> {
+    const completion = await this.openaiClient.chat.completions.create({
+      model: this.model,
+      temperature: 0.2,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+    });
+    return completion.choices[0]?.message?.content?.trim() ?? "";
   }
 
-  return content;
-}
-
-export function safeJsonExtract<T>(payload: string): T | null {
-  try {
-    return JSON.parse(payload) as T;
-  } catch {
+  safeJsonExtract<T>(payload: string): T | null {
     const start = payload.indexOf("{");
     const end = payload.lastIndexOf("}");
     if (start >= 0 && end >= start) {
