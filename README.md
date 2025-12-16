@@ -136,9 +136,9 @@ Gera perguntas de prática (múltipla escolha, discursivas ou mistas).
 
 > **Nota**: O campo `options` aparece apenas para perguntas de múltipla escolha. Para perguntas discursivas, apenas `question` e `answer` são retornados.
 
-### `GET /health`
+### `GET /status`
 
-Endpoint de verificação de saúde da API.
+Endpoint de verificação de status da API.
 
 **Resposta:**
 ```json
@@ -170,9 +170,3 @@ Endpoint de verificação de saúde da API.
    ```
 
 O app exibe um textarea, botões de ação e as respostas estruturadas (resumo, flashcards e perguntas) usando o endpoint configurado.
-
-- **Routes**: Define os endpoints HTTP
-- **Controller**: Valida entrada e trata erros
-- **Service**: Orquestra a lógica de negócio
-- **AI Service**: Gerencia comunicação com a OpenAI
-- **Prompts**: Constrói instruções para a IA baseadas nas escolhas do usuário
