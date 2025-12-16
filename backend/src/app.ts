@@ -4,7 +4,7 @@ import studyRoutes from "./routes/studyRoutes";
 
 export async function buildApp(): Promise<FastifyInstance> {
   const app = Fastify({
-    logger: false,
+    logger: true,
     bodyLimit: 1024 * 1024, // 1 MB
   });
 
