@@ -1,31 +1,40 @@
-import {Flashcard, FlashcardsResult, GeneratedQuestion, QuestionsResult, QuestionType} from "../types/studyTypes";
+import { Flashcard, FlashcardsResult, QuestionType, QuestionsResult, GeneratedQuestion } from "../types/studyTypes";
 import { buildFlashcardsPrompt, buildQuestionsPrompt, buildSummaryPrompt } from "../prompts/studyPrompts";
-import { runChatCompletion, safeJsonExtract } from "./aiService";
+import { AiService } from "./aiService";
 
-export async function generateSummary(text: string, simpleExplanation?: boolean): Promise<string> {
-  const prompt = buildSummaryPrompt(text, Boolean(simpleExplanation));
-  return runChatCompletion(prompt);
-}
 
-export async function generateFlashcards(text: string, amount: number): Promise<FlashcardsResult> {
-  const prompt = buildFlashcardsPrompt(text, amount);
-  const raw = await runChatCompletion(prompt);
-  const parsed = safeJsonExtract<{ flashcards: Flashcard[] }>(raw);
+export class StudyService {
+  constructor(private readonly aiService: AiService) {}
 
-  return {
-    flashcards: parsed?.flashcards ?? [],
-    raw,
-  };
-}
+  async generateSummary(text: string, simpleExplanation?: boolean): Promise<string> {
+    const prompt = buildSummaryPrompt(text, Boolean(simpleExplanation));
+    return this.aiService.runChatCompletion(prompt);
+  }
 
-export async function generateQuestions(text: string, type: QuestionType, amount: number): Promise<QuestionsResult> {
-  const prompt = buildQuestionsPrompt(text, type, amount);
-  const raw = await runChatCompletion(prompt);
-  const parsed = safeJsonExtract<{ questions: GeneratedQuestion[] }>(raw);
+  async generateFlashcards(text: string, amount: number): Promise<FlashcardsResult> {
+    const prompt = buildFlashcardsPrompt(text, amount);
+    const raw = await this.aiService.runChatCompletion(prompt);
+    const parsed = await this.aiService.safeJsonExtract<{ flashcards: Flashcard[] }>(raw);
 
-  return {
-    questions: parsed?.questions ?? [],
-    raw,
-  };
+    return {
+      flashcards: parsed?.flashcards ?? [],
+      raw,
+    };
+  }
+
+  async generateQuestions(
+    text: string,
+    type: QuestionType,
+    amount: number
+  ): Promise<QuestionsResult> {
+    const prompt = buildQuestionsPrompt(text, type, amount);
+    const raw = await this.aiService.runChatCompletion(prompt);
+    const parsed = await this.aiService.safeJsonExtract<{ questions: GeneratedQuestion[] }>(raw);
+
+    return {
+      questions: parsed?.questions ?? [],
+      raw,
+    };
+  }
 }
 
