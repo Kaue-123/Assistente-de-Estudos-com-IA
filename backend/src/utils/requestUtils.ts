@@ -7,7 +7,7 @@ export function extractTextField(body: GenericBody): string | undefined {
   }
 
   const data = body as Record<string, unknown>;
-  const candidate = data.text ?? data.texto;
+  const candidate = data.text;
 
   if (typeof candidate !== "string") {
     return undefined;
@@ -17,7 +17,7 @@ export function extractTextField(body: GenericBody): string | undefined {
   return trimmed.length > 0 ? trimmed : undefined;
 }
 
-export function coerceBoolean(value: unknown, fallback = false): boolean {
+export function coerceBoolean(value: unknown, defaultValue = false): boolean {
   if (typeof value === "boolean") {
     return value;
   }
@@ -36,13 +36,13 @@ export function coerceBoolean(value: unknown, fallback = false): boolean {
     return value !== 0;
   }
 
-  return fallback;
+  return defaultValue;
 }
 
-export function sanitizeAmount(value: unknown,{ fallback = 5, min = 1, max = 20 }: AmountOptions = {} ): number {
+export function sanitizeAmount(value: unknown,{ defaultValue = 5, min = 1, max = 20 }: AmountOptions = {} ): number {
   const numeric = Number(value);
   if (!Number.isFinite(numeric)) {
-    return fallback;
+    return defaultValue;
   }
   return Math.min(Math.max(numeric, min), max);
 }
