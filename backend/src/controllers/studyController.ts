@@ -1,7 +1,7 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { StudyService } from "../services/studyService";
 import { SummaryBody, FlashcardsBody, QuestionsBody } from "../types/controllerTypes";
-import { coerceBoolean, extractTextField, normalizeQuestionType, sanitizeAmount } from "../utils/requestUtils";
+import { extractTextField, normalizeQuestionType, sanitizeAmount } from "../utils/requestUtils";
 
 export class StudyController {
   constructor(private readonly studyService: StudyService) {}
@@ -10,7 +10,7 @@ export class StudyController {
 
     const body = request.body ?? {};
     const text = extractTextField(body);
-    const simpleExplanation = coerceBoolean(body.simpleExplanation ?? false);
+    const simpleExplanation = Boolean(body.simpleExplanation);
 
     if (!text) {
       return reply.status(400).send({ error: "Forneça o campo 'text' (string) no corpo da requisição." });
@@ -31,7 +31,7 @@ export class StudyController {
 
     const body = request.body ?? {};
     const text = extractTextField(body);
-    const safeAmount = sanitizeAmount(body.amount, {defaultValue: 5, min: 1, max: 20});
+    const safeAmount = sanitizeAmount(body.amount);
 
     if (!text) {
       return reply.status(400).send({ error: "Forneça o campo 'text' (string) no corpo da requisição." });
@@ -53,7 +53,7 @@ export class StudyController {
     const body = request.body ?? {};
     const text = extractTextField(body);
     const questionType = normalizeQuestionType(body.type);
-    const safeAmount = sanitizeAmount(body.amount, {defaultValue: 5, min: 1, max: 20});
+    const safeAmount = sanitizeAmount(body.amount);
 
     if (!text) {
       return reply.status(400).send({ error: "Forneça o campo 'text' (string) no corpo da requisição." });
